@@ -18,7 +18,6 @@ public class GoogleCalendarController {
     @GetMapping("/callback")
     public ResponseEntity<Void> googleCallback(@RequestParam(value = "code", required = false) String code,
                                                @RequestParam(value = "state", required = false) String state) {
-        // Substitua pela URL real do seu Front-end (ex: no Vercel ou localhost se for testar local)
         String URL_FRONTEND = "https://lucianepsico.vercel.app";
 
         if (code == null) {
