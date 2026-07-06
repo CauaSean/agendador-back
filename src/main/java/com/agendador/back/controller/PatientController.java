@@ -51,6 +51,8 @@ public class PatientController {
         }
     }
 
+
+
     @PatchMapping("/patients/{id}")
     public ResponseEntity<?> update(@PathVariable Long id, @RequestBody Map<String, Object> body) {
         java.util.Optional<PatientEntity> updated = patientService.updatePatientStatus(id, body);

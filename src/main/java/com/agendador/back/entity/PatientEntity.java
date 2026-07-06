@@ -16,7 +16,7 @@ import lombok.Setter;
 public class PatientEntity {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY) // Auto-incremento (1, 2, 3...)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     private String nome;
@@ -33,4 +33,6 @@ public class PatientEntity {
     @Column(name = "cal_id")
     private String calId;
 
+    @Column(name = "google_refresh_token", columnDefinition = "TEXT")
+    private String googleRefreshToken;
 }
