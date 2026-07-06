@@ -2,6 +2,7 @@ package com.agendador.back.service;
 
 import com.agendador.back.repository.PatientRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.http.*;
@@ -15,10 +16,10 @@ public class GoogleCalendarService {
     @Autowired
     private PatientRepository patientRepository;
 
+    @Value("${google.client.secret}")
+    private String CLIENT_SECRET;
+
     private final String CLIENT_ID = "289288652429-3vplpt2mduqmmgnb3291b3468d5lo4oh.apps.googleusercontent.com";
-
-    private final String CLIENT_SECRET = System.getenv("GOOGLE_CLIENT_SECRET");
-
     private final String REDIRECT_URI = "https://agendador-back.onrender.com/api/google/callback";
     private final String GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token";
 
@@ -29,7 +30,7 @@ public class GoogleCalendarService {
         MultiValueMap<String, String> params = new LinkedMultiValueMap<>();
         params.add("code", code);
         params.add("client_id", CLIENT_ID);
-        params.add("client_secret", CLIENT_SECRET);
+        params.add("client_secret", CLIENT_SECRET); // Usará o valor injetado pelo Spring
         params.add("redirect_uri", REDIRECT_URI);
         params.add("grant_type", "authorization_code");
 
@@ -63,8 +64,8 @@ public class GoogleCalendarService {
                     }
 
                 } else {
-                    // Importante: O Google só manda o refresh_token se for a PRIMEIRA vez
-                    // que o usuário clica na tela de consentimento. Se você testar de novo sem desconectar, ele vem null.
+                    // Importante: O Google só manda o refresh_token se for a PRIMEIRA vez que o usuário clica na tela de consentimento.
+                    // Se testar de novo sem desconectar, ele vem null.
                     System.out.println("Aviso: Google não retornou refresh_token. O usuário já estava vinculado anteriormente.");
                 }
             }
